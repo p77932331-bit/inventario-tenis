@@ -58,6 +58,25 @@ app.post("/api/tenis", async (req, res) => {
     }
 });
 
+// Editar tenis
+app.put("/api/tenis/:id", async (req, res) => {
+    try {
+        const actualizado = await Tenis.findByIdAndUpdate(
+            req.params.id,
+            {
+                nombre: req.body.nombre,
+                marca: req.body.marca,
+                precio: req.body.precio
+            },
+            { new: true }
+        );
+
+        res.json(actualizado);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
 // Eliminar tenis
 app.delete("/api/tenis/:id", async (req, res) => {
     try {
